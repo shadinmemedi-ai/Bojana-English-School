@@ -1,6 +1,9 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ArrowDownRight, ArrowRight, BookOpen, Check, ChevronDown, Clock3, GraduationCap, Leaf, Mail, MapPin, Menu, MessageCircle, MoveUpRight, NotebookPen, Phone, Quote, Sparkles, Users, X } from 'lucide-react';
+import academyLogoSquare from '@assets/IMG-20240911-WA0004_1786447804550.jpg';
+import academyLogoWide from '@assets/IMG-20240911-WA0018_1786447804551.jpg';
+import teacherNarona from '@assets/457629701_394915976961572_3800757307455215411_n_1786447954804.jpg';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -10,8 +13,8 @@ import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 const queryClient = new QueryClient();
 
 const SCHOOL = {
-  name: 'Bojane English School',
-  email: 'hello@bojaneenglish.mk',
+  name: 'Anglicus Academy',
+  email: 'hello@anglicusacademy.mk',
   phone: '+389 70 245 618',
   location: 'Bojane, Saraj · Skopje',
 };
@@ -37,10 +40,10 @@ const courses = [
   },
   {
     number: '03',
-    title: 'English for life',
-    age: 'Teens & adults',
-    description: 'Useful English for work, travel and everyday conversations — with patient practice and no fear of mistakes.',
-    details: ['A1 to B2 levels', 'Flexible evening groups', 'Conversation-led lessons'],
+    title: 'Confident students',
+    age: 'Ages 15–18',
+    description: 'Confident English for secondary school students — conversation, writing and vocabulary for school and the world beyond it.',
+    details: ['Small groups of 6–10', '2 × 60 minutes each week', 'Conversation-led lessons'],
     color: 'bg-[#8aa89d]',
     icon: NotebookPen,
   },
@@ -55,15 +58,9 @@ const faqs = [
 
 function Logo({ light = false }: { light?: boolean }) {
   return (
-    <div className={`flex items-center gap-3 ${light ? 'text-[#f8f1df]' : 'text-[#27464a]'}`} data-testid="brand-logo">
-      <span className="relative grid h-10 w-10 place-items-center rounded-full border-2 border-current">
-        <span className="font-display text-[1.6rem] leading-none">B</span>
-        <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-[#d96f57]" />
-      </span>
-      <span className="leading-tight">
-        <span className="block font-display text-[1.12rem] font-semibold">Bojane</span>
-        <span className="block text-[.61rem] font-bold uppercase tracking-[.18em] opacity-70">English School</span>
-      </span>
+    <div className={`rounded-xl bg-white p-1 shadow-sm ${light ? 'ring-1 ring-[#f8f1df]/20' : ''}`} data-testid="brand-logo">
+      <img src={academyLogoWide} alt="Anglicus Academy — Learn English today!" className="hidden h-12 w-40 object-contain sm:block sm:h-14 sm:w-44" />
+      <img src={academyLogoSquare} alt="Anglicus Academy — Learn English today!" className="h-12 w-12 object-contain sm:hidden" />
     </div>
   );
 }
@@ -101,13 +98,13 @@ function Home() {
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
-    document.title = 'Bojane English School | English that feels like yours';
-    const description = 'Practical, confidence-building English lessons for children, teens and adults in Bojane, Saraj, Skopje.';
+    document.title = 'Anglicus Academy | English for school students';
+    const description = 'Practical, confidence-building English courses for school students in Bojane, Saraj, Skopje.';
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.setAttribute('name', 'description'); document.head.appendChild(meta); }
     meta.setAttribute('content', description);
     const ogTitle = document.querySelector('meta[property="og:title"]') ?? document.createElement('meta');
-    ogTitle.setAttribute('property', 'og:title'); ogTitle.setAttribute('content', 'Bojane English School | English that feels like yours'); document.head.appendChild(ogTitle);
+    ogTitle.setAttribute('property', 'og:title'); ogTitle.setAttribute('content', 'Anglicus Academy | English for school students'); document.head.appendChild(ogTitle);
     const ogDescription = document.querySelector('meta[property="og:description"]') ?? document.createElement('meta');
     ogDescription.setAttribute('property', 'og:description'); ogDescription.setAttribute('content', description); document.head.appendChild(ogDescription);
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -121,8 +118,8 @@ function Home() {
     const name = String(form.get('name') ?? '');
     const age = String(form.get('age') ?? '');
     const message = String(form.get('message') ?? '');
-    const subject = encodeURIComponent(`Enquiry for ${name} — Bojane English School`);
-    const body = encodeURIComponent(`Hello Bojane English School,\n\nMy name is ${name}.\nI am enquiring about: ${age}.\n\n${message}\n\nSent from the website.`);
+    const subject = encodeURIComponent(`Enquiry for ${name} — Anglicus Academy`);
+    const body = encodeURIComponent(`Hello Anglicus Academy,\n\nMy name is ${name}.\nI am enquiring about: ${age}.\n\n${message}\n\nSent from the website.`);
     setSent(true);
     window.location.href = `mailto:${SCHOOL.email}?subject=${subject}&body=${body}`;
   };
@@ -164,10 +161,10 @@ function Home() {
             <div className="relative z-10 max-w-2xl">
               <div className="reveal mb-7 flex items-center gap-3 text-sm font-semibold">
                 <span className="h-px w-10 bg-[#d96f57]" />
-                <span className="text-[#68776e]">A small school with a big welcome</span>
+                 <span className="text-[#68776e]">A small academy with a big welcome</span>
               </div>
               <h1 className="reveal reveal-delay-1 font-display text-[3.7rem] leading-[.89] tracking-[-.055em] text-[#27464a] sm:text-7xl lg:text-[6.9rem]">Find your<br /><em className="font-normal text-[#d96f57]">English voice.</em></h1>
-              <p className="reveal reveal-delay-2 mt-8 max-w-lg text-lg leading-8 text-[#52635f] sm:text-xl">Practical English lessons for children, teenagers and adults in Bojane — where mistakes are welcome and every new sentence is a small win.</p>
+              <p className="reveal reveal-delay-2 mt-8 max-w-lg text-lg leading-8 text-[#52635f] sm:text-xl">Practical English courses for school students in Bojane — where mistakes are welcome and every new sentence is a small win.</p>
               <div className="reveal reveal-delay-3 mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a href="#contact" className="group inline-flex items-center justify-center rounded-full bg-[#d96f57] px-6 py-4 font-bold text-[#fff7e9] shadow-[0_10px_0_#b95b4b] transition hover:translate-y-0.5 hover:shadow-[0_7px_0_#b95b4b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d96f57]" data-testid="link-start-enquiry">Start with a chat <ArrowRight className="ml-3 h-5 w-5 transition group-hover:translate-x-1" /></a>
                 <a href="#courses" className="inline-flex items-center justify-center gap-2 px-5 py-4 font-bold text-[#27464a] underline decoration-[#d96f57] decoration-2 underline-offset-8" data-testid="link-see-courses">See the courses <ArrowDownRight className="h-4 w-4" /></a>
@@ -254,12 +251,15 @@ function Home() {
               </div>
             </div>
             <div>
-              <SectionIntro label="The story behind the school" title="English lessons, with a local heartbeat.">Bojane English School began with a simple idea: you should not have to leave your community to find thoughtful, modern language teaching.</SectionIntro>
+              <SectionIntro label="The story behind the academy" title="English lessons, with a local heartbeat.">Anglicus Academy began with a simple idea: school students should not have to leave their community to find thoughtful, modern language teaching.</SectionIntro>
               <div className="mt-8 space-y-5 text-[.98rem] leading-7 text-[#5f6d68]">
-                <p>We built a welcoming room in Bojane for learners who want more than a textbook — a place to ask questions, laugh at the tricky bits and leave each week feeling a little taller.</p>
-                <p>Our teachers bring clear goals and plenty of patience. Our families bring curiosity, determination and the stories that make every class different.</p>
+                <p>We built a welcoming room in Bojane for students who want more than a textbook — a place to ask questions, laugh at the tricky bits and leave each week feeling a little taller.</p>
+                <p>Our teachers bring clear goals and plenty of patience. Our students bring curiosity, determination and the energy that makes every class different.</p>
               </div>
-              <div className="mt-10 flex items-center gap-4 border-t border-[#d8cdb9] pt-6"><div className="grid h-12 w-12 place-items-center rounded-full bg-[#d96f57] font-display text-xl text-[#fff7e9]">B</div><div><p className="font-bold">A school that knows your name</p><p className="text-sm text-[#68776e]">For learners from Bojane, Saraj and nearby Skopje</p></div></div>
+              <div className="mt-10 flex items-center gap-4 border-t border-[#d8cdb9] pt-6">
+                <img src={teacherNarona} alt="Teacher Narona Memedi" className="h-14 w-14 rounded-full border-2 border-[#d96f57] object-cover" />
+                <div><p className="font-bold">Meet Teacher Narona Memedi</p><p className="text-sm text-[#68776e]">A patient, encouraging teacher for students from Bojane, Saraj and nearby Skopje</p></div>
+              </div>
             </div>
           </div>
         </section>
@@ -270,7 +270,7 @@ function Home() {
             <div className="grid gap-6 md:grid-cols-2">
               {[
                 ['“The change was not only in her English. She started raising her hand in other classes too.”', 'Parent of an 11-year-old learner'],
-                ['“It is the first course where I do not feel embarrassed when I make a mistake.”', 'Adult learner, A2 group'],
+                ['“It is the first course where I do not feel embarrassed when I make a mistake.”', 'Student, secondary school group'],
               ].map(([quote, byline], index) => <figure key={byline} className="border-t border-[#f8f1df]/25 pt-5" data-testid={`testimonial-${index}`}><Quote className="h-6 w-6 text-[#e9c875]" strokeWidth={1.5} /><blockquote className="mt-5 font-display text-2xl leading-tight">{quote}</blockquote><figcaption className="mt-6 text-sm text-[#b6c6bc]">{byline}</figcaption></figure>)}
             </div>
           </div>
@@ -305,7 +305,7 @@ function Home() {
                 <div className="mb-8 flex items-start justify-between gap-4"><div><p className="eyebrow text-[#d96f57]">Say hello</p><h3 className="mt-3 font-display text-3xl">A short note is enough.</h3></div><MessageCircle className="h-8 w-8 text-[#d96f57]" strokeWidth={1.5} /></div>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <label className="block sm:col-span-2"><span className="mb-2 block text-sm font-bold">Your name</span><input required name="name" className="form-field w-full rounded-xl border border-[#cfc3ae] bg-[#fffaf0] px-4 py-3.5 text-sm" placeholder="e.g. Elena or Marko" data-testid="input-name" /></label>
-                  <label className="block sm:col-span-2"><span className="mb-2 block text-sm font-bold">I am asking about</span><select required name="age" defaultValue="" className="form-field w-full appearance-none rounded-xl border border-[#cfc3ae] bg-[#fffaf0] px-4 py-3.5 text-sm" data-testid="select-age"><option value="" disabled>Choose a class</option><option>Little speakers · ages 6–9</option><option>Brave talkers · ages 10–14</option><option>English for life · teens & adults</option><option>Not sure yet</option></select></label>
+                  <label className="block sm:col-span-2"><span className="mb-2 block text-sm font-bold">I am asking about</span><select required name="age" defaultValue="" className="form-field w-full appearance-none rounded-xl border border-[#cfc3ae] bg-[#fffaf0] px-4 py-3.5 text-sm" data-testid="select-age"><option value="" disabled>Choose a class</option><option>Little speakers · ages 6–9</option><option>Brave talkers · ages 10–14</option><option>Confident students · ages 15–18</option><option>Not sure yet</option></select></label>
                   <label className="block sm:col-span-2"><span className="mb-2 block text-sm font-bold">Your message</span><textarea required name="message" rows={4} className="form-field w-full resize-none rounded-xl border border-[#cfc3ae] bg-[#fffaf0] px-4 py-3.5 text-sm" placeholder="Tell us what you are looking for..." data-testid="textarea-message" /></label>
                 </div>
                 <button type="submit" className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#27464a] px-6 py-4 font-bold text-[#f8f1df] transition hover:-translate-y-0.5 hover:bg-[#42666a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#27464a]" data-testid="button-submit-enquiry">Open an email to the school <ArrowRight className="ml-3 h-5 w-5" /></button>
@@ -323,7 +323,7 @@ function Home() {
         </section>
       </main>
       <footer className="bg-[#27464a] px-5 py-8 text-[#d7ded5] sm:px-8 lg:px-12">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 sm:flex-row sm:items-center"><Logo light /><div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm"><a href="#courses" className="hover:text-[#e9c875]" data-testid="footer-link-courses">Courses</a><a href="#contact" className="hover:text-[#e9c875]" data-testid="footer-link-contact">Contact</a><a href={`mailto:${SCHOOL.email}`} className="hover:text-[#e9c875]" data-testid="footer-link-email">Email us</a></div><p className="text-xs text-[#9bb0a5]">© {new Date().getFullYear()} Bojane English School</p></div>
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 sm:flex-row sm:items-center"><Logo light /><div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm"><a href="#courses" className="hover:text-[#e9c875]" data-testid="footer-link-courses">Courses</a><a href="#contact" className="hover:text-[#e9c875]" data-testid="footer-link-contact">Contact</a><a href={`mailto:${SCHOOL.email}`} className="hover:text-[#e9c875]" data-testid="footer-link-email">Email us</a></div><p className="text-xs text-[#9bb0a5]">© {new Date().getFullYear()} Anglicus Academy</p></div>
       </footer>
     </div>
   );
