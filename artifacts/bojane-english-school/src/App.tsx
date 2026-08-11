@@ -1,9 +1,20 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ArrowDownRight, ArrowRight, BookOpen, Check, ChevronDown, Clock3, GraduationCap, Leaf, Mail, MapPin, Menu, MessageCircle, MoveUpRight, NotebookPen, Phone, Quote, Sparkles, Users, X } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, BookOpen, Check, ChevronDown, Clock3, GraduationCap, Leaf, Mail, MapPin, Menu, MessageCircle, MoveUpRight, NotebookPen, Phone, PlayCircle, Quote, Sparkles, Users, X } from 'lucide-react';
 import academyLogoSquare from '@assets/IMG-20240911-WA0004_1786447804550.jpg';
 import academyLogoWide from '@assets/IMG-20240911-WA0018_1786447804551.jpg';
 import teacherNarona from '@assets/457629701_394915976961572_3800757307455215411_n_1786447954804.jpg';
+import classroomBoard from '@assets/IMG-20240911-WA0001_1786448048837.jpg';
+import classroomTables from '@assets/IMG-20240911-WA0006_1786448048837.jpg';
+import learningMaterials from '@assets/IMG-20240911-WA0009_1786448048838.jpg';
+import lettersActivity from '@assets/IMG-20240911-WA0011_1786448048839.jpg';
+import studentsOne from '@assets/IMG-20240911-WA0019_1786448048840.jpg';
+import studentsTwo from '@assets/IMG-20240911-WA0022_1786448048841.jpg';
+import studentsThree from '@assets/IMG-20240911-WA0023_1786448048841.jpg';
+import colorsLesson from '@assets/IMG-20240911-WA0033_1786448048842.jpg';
+import classroomWide from '@assets/IMG-20240911-WA0037_1786448048842.jpg';
+import classroomVideo from '@assets/VID-20240911-WA0003_1786448048844.mp4';
+import activityVideo from '@assets/VID-20240911-WA0004_1786448048844.mp4';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -54,6 +65,18 @@ const faqs = [
   ['How many learners are in a group?', 'Most groups have between 5 and 10 learners. That gives everyone a turn to speak, while keeping the room warm and social.'],
   ['Where are lessons held?', 'Lessons take place in our bright classroom in Bojane, Saraj. We will share the exact meeting point when we confirm your enquiry.'],
   ['What happens if my child misses a lesson?', 'Send us a message and we will help them catch up with the key words and activities. The goal is progress, not pressure.'],
+];
+
+const galleryPhotos = [
+  { src: studentsOne, alt: 'School students learning together at Anglicus Academy', label: 'Learning together' },
+  { src: studentsTwo, alt: 'Students working in their English classroom', label: 'A room full of energy' },
+  { src: studentsThree, alt: 'Students smiling during an English lesson', label: 'Ready to participate' },
+  { src: classroomBoard, alt: 'Smart classroom board and Anglicus Academy wall sign', label: 'Learn with confidence' },
+  { src: lettersActivity, alt: 'Young learner practising letters with colourful learning pieces', label: 'Learning by doing' },
+  { src: learningMaterials, alt: 'English learning games, letter cards and classroom materials', label: 'Tools for curious minds' },
+  { src: colorsLesson, alt: 'English colours lesson displayed on the classroom smart board', label: 'English in real life' },
+  { src: classroomWide, alt: 'Bright Anglicus Academy classroom prepared for lessons', label: 'Our classroom' },
+  { src: classroomTables, alt: 'Bright classroom with colourful student desks', label: 'A place to belong' },
 ];
 
 function Logo({ light = false }: { light?: boolean }) {
@@ -134,6 +157,7 @@ function Home() {
           <div className="hidden items-center gap-8 md:flex">
             <a className="underline-link text-sm font-semibold" href="#courses" data-testid="link-courses">Courses</a>
             <a className="underline-link text-sm font-semibold" href="#approach" data-testid="link-approach">Our approach</a>
+            <a className="underline-link text-sm font-semibold" href="#gallery" data-testid="link-gallery">Life at Anglicus</a>
             <a className="underline-link text-sm font-semibold" href="#story" data-testid="link-story">Our story</a>
             <a className="rounded-full bg-[#27464a] px-5 py-3 text-sm font-bold text-[#f8f1df] transition hover:-translate-y-0.5 hover:bg-[#d96f57] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d96f57]" href="#contact" data-testid="link-enrol-nav">Find your class <ArrowRight className="ml-2 inline-block h-4 w-4" /></a>
           </div>
@@ -144,7 +168,7 @@ function Home() {
         {menuOpen && (
           <div className="border-t border-[#d8cdb9] bg-[#f5efdf] px-5 py-5 md:hidden">
             <div className="flex flex-col gap-4">
-              {[['Courses', '#courses'], ['Our approach', '#approach'], ['Our story', '#story'], ['Contact us', '#contact']].map(([label, href]) => (
+              {[['Courses', '#courses'], ['Life at Anglicus', '#gallery'], ['Our story', '#story'], ['Contact us', '#contact']].map(([label, href]) => (
                 <a key={href} href={href} onClick={closeMenu} className="flex items-center justify-between py-1 font-semibold" data-testid={`mobile-link-${label.toLowerCase().replaceAll(' ', '-')}`}>{label}<ArrowDownRight className="h-4 w-4 text-[#d96f57]" /></a>
               ))}
             </div>
@@ -235,6 +259,43 @@ function Home() {
               ].map(([number, title, text]) => <div key={number} className="border-t border-[#27464a]/25 pt-5" data-testid={`feature-${number}`}>
                 <span className="font-mono text-xs font-bold text-[#d96f57]">{number}</span><h3 className="mt-4 font-display text-2xl">{title}</h3><p className="mt-3 text-sm leading-6 text-[#5e6e68]">{text}</p>
               </div>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="gallery" className="scroll-mt-20 bg-[#eaf7fb] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+          <div className="mx-auto max-w-7xl">
+            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+              <SectionIntro label="Life at Anglicus" title="A classroom made for curious minds.">See the room, the resources and the real moments that make English practice feel active, social and memorable.</SectionIntro>
+              <div className="flex items-center gap-3 text-sm font-bold text-[#182d56]"><span className="grid h-10 w-10 place-items-center rounded-full bg-[#8edcf2]"><PlayCircle className="h-5 w-5" /></span>Real lessons. Real progress.</div>
+            </div>
+            <div className="mt-14 grid auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[220px] sm:gap-5 lg:grid-cols-4">
+              {galleryPhotos.map((photo, index) => (
+                <figure key={photo.src} className={`media-card group relative overflow-hidden rounded-2xl border-2 border-white bg-[#bdebf7] shadow-[5px_5px_0_#8edcf2] ${index === 0 || index === 5 ? 'col-span-2 row-span-2' : ''}`} data-testid={`gallery-photo-${index}`}>
+                  <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                  <figcaption className="absolute inset-x-3 bottom-3 rounded-xl bg-[#182d56]/90 px-3 py-2 text-xs font-bold text-white backdrop-blur-sm sm:inset-x-4 sm:bottom-4 sm:px-4 sm:py-3">{photo.label}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="mt-6 grid gap-5 lg:grid-cols-2">
+              <figure className="overflow-hidden rounded-2xl border-2 border-white bg-[#182d56] shadow-[6px_6px_0_#e52932]" data-testid="video-classroom">
+                <div className="relative">
+                  <video controls preload="metadata" playsInline className="aspect-video w-full object-cover" aria-label="Video from an Anglicus Academy classroom lesson">
+                    <source src={classroomVideo} type="video/mp4" />
+                  </video>
+                  <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-[#e52932] px-3 py-2 text-xs font-bold text-white"><PlayCircle className="h-4 w-4" /> Classroom moments</span>
+                </div>
+                <figcaption className="px-5 py-4 font-display text-xl text-white">Learning out loud, together.</figcaption>
+              </figure>
+              <figure className="overflow-hidden rounded-2xl border-2 border-white bg-[#182d56] shadow-[6px_6px_0_#e52932]" data-testid="video-activity">
+                <div className="relative">
+                  <video controls preload="metadata" playsInline className="aspect-video w-full object-cover" aria-label="Video of a student activity at Anglicus Academy">
+                    <source src={activityVideo} type="video/mp4" />
+                  </video>
+                  <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-[#159bc7] px-3 py-2 text-xs font-bold text-white"><PlayCircle className="h-4 w-4" /> Student activities</span>
+                </div>
+                <figcaption className="px-5 py-4 font-display text-xl text-white">Every lesson has a moment to remember.</figcaption>
+              </figure>
             </div>
           </div>
         </section>

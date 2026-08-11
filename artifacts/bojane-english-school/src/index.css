@@ -29,23 +29,23 @@
 }
 
 :root {
-  --background: 37 42% 94%;
-  --foreground: 189 35% 17%;
-  --border: 34 22% 82%;
-  --input: 34 22% 76%;
-  --ring: 15 64% 55%;
-  --card: 39 45% 97%;
-  --card-foreground: 189 35% 17%;
-  --primary: 189 35% 24%;
-  --primary-foreground: 37 42% 96%;
-  --secondary: 39 50% 87%;
-  --secondary-foreground: 189 35% 19%;
-  --muted: 36 27% 88%;
-  --muted-foreground: 189 15% 40%;
-  --accent: 15 64% 55%;
-  --accent-foreground: 40 44% 97%;
-  --destructive: 3 58% 45%;
-  --destructive-foreground: 40 44% 97%;
+  --background: 198 48% 97%;
+  --foreground: 218 57% 22%;
+  --border: 195 32% 82%;
+  --input: 195 32% 76%;
+  --ring: 358 79% 53%;
+  --card: 0 0% 100%;
+  --card-foreground: 218 57% 22%;
+  --primary: 218 57% 22%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 195 78% 86%;
+  --secondary-foreground: 218 57% 22%;
+  --muted: 198 32% 91%;
+  --muted-foreground: 216 20% 42%;
+  --accent: 358 79% 53%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 358 79% 53%;
+  --destructive-foreground: 0 0% 100%;
   --app-font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   --app-font-serif: 'Fraunces', Georgia, serif;
   --app-font-mono: 'DM Sans', ui-monospace, monospace;
@@ -88,7 +88,7 @@
 
 .site-shell { overflow: clip; }
 .nav-wrap { transition: background-color .3s ease, box-shadow .3s ease; }
-.nav-wrap.scrolled { background: hsl(37 42% 94% / .88); box-shadow: 0 1px 0 hsl(34 22% 76% / .7); backdrop-filter: blur(16px); }
+.nav-wrap.scrolled { background: hsl(198 48% 97% / .9); box-shadow: 0 1px 0 hsl(195 32% 76% / .7); backdrop-filter: blur(16px); }
 .dark .nav-wrap.scrolled { background: hsl(189 35% 12% / .88); }
 .reveal { animation: reveal .7s cubic-bezier(.22,1,.36,1) both; }
 .reveal-delay-1 { animation-delay: .08s; }
@@ -100,7 +100,7 @@
 .underline-link { position: relative; }
 .underline-link::after { content: ""; position: absolute; left: 0; bottom: -.35rem; width: 100%; height: 2px; background: hsl(var(--accent)); transform: scaleX(0); transform-origin: right; transition: transform .25s ease; }
 .underline-link:hover::after, .underline-link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
-.paper-grid { background-image: linear-gradient(hsl(189 35% 24% / .05) 1px, transparent 1px), linear-gradient(90deg, hsl(189 35% 24% / .05) 1px, transparent 1px); background-size: 28px 28px; }
+.paper-grid { background-image: linear-gradient(hsl(218 57% 22% / .06) 1px, transparent 1px), linear-gradient(90deg, hsl(218 57% 22% / .06) 1px, transparent 1px); background-size: 28px 28px; }
 .dark .paper-grid { background-image: linear-gradient(hsl(39 45% 95% / .05) 1px, transparent 1px), linear-gradient(90deg, hsl(39 45% 95% / .05) 1px, transparent 1px); }
 .hand-circle { border: 1.5px solid hsl(var(--accent) / .7); border-radius: 48% 52% 50% 46%; transform: rotate(-4deg); }
 .course-card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
