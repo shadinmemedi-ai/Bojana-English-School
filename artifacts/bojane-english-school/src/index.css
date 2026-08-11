@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+:root {
+  --background: 37 42% 94%;
+  --foreground: 189 35% 17%;
+  --border: 34 22% 82%;
+  --input: 34 22% 76%;
+  --ring: 15 64% 55%;
+  --card: 39 45% 97%;
+  --card-foreground: 189 35% 17%;
+  --primary: 189 35% 24%;
+  --primary-foreground: 37 42% 96%;
+  --secondary: 39 50% 87%;
+  --secondary-foreground: 189 35% 19%;
+  --muted: 36 27% 88%;
+  --muted-foreground: 189 15% 40%;
+  --accent: 15 64% 55%;
+  --accent-foreground: 40 44% 97%;
+  --destructive: 3 58% 45%;
+  --destructive-foreground: 40 44% 97%;
+  --app-font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --app-font-serif: 'Fraunces', Georgia, serif;
+  --app-font-mono: 'DM Sans', ui-monospace, monospace;
+  --radius: 1rem;
+}
+
+.dark {
+  --background: 189 35% 12%;
+  --foreground: 39 45% 95%;
+  --border: 189 20% 25%;
+  --input: 189 20% 30%;
+  --ring: 15 64% 65%;
+  --card: 189 31% 16%;
+  --card-foreground: 39 45% 95%;
+  --primary: 39 45% 95%;
+  --primary-foreground: 189 35% 17%;
+  --secondary: 189 20% 25%;
+  --secondary-foreground: 39 45% 95%;
+  --muted: 189 20% 22%;
+  --muted-foreground: 39 20% 72%;
+  --accent: 15 64% 63%;
+  --accent-foreground: 189 35% 12%;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    min-width: 320px;
+  }
+  ::selection { background: hsl(var(--accent) / .25); }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--app-font-serif); }
+  .text-balance { text-wrap: balance; }
+  .eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: .68rem; font-weight: 700; }
+}
+
+.site-shell { overflow: clip; }
+.nav-wrap { transition: background-color .3s ease, box-shadow .3s ease; }
+.nav-wrap.scrolled { background: hsl(37 42% 94% / .88); box-shadow: 0 1px 0 hsl(34 22% 76% / .7); backdrop-filter: blur(16px); }
+.dark .nav-wrap.scrolled { background: hsl(189 35% 12% / .88); }
+.reveal { animation: reveal .7s cubic-bezier(.22,1,.36,1) both; }
+.reveal-delay-1 { animation-delay: .08s; }
+.reveal-delay-2 { animation-delay: .16s; }
+.reveal-delay-3 { animation-delay: .24s; }
+@keyframes reveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.float-slow { animation: float-slow 8s ease-in-out infinite; }
+@keyframes float-slow { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
+.underline-link { position: relative; }
+.underline-link::after { content: ""; position: absolute; left: 0; bottom: -.35rem; width: 100%; height: 2px; background: hsl(var(--accent)); transform: scaleX(0); transform-origin: right; transition: transform .25s ease; }
+.underline-link:hover::after, .underline-link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+.paper-grid { background-image: linear-gradient(hsl(189 35% 24% / .05) 1px, transparent 1px), linear-gradient(90deg, hsl(189 35% 24% / .05) 1px, transparent 1px); background-size: 28px 28px; }
+.dark .paper-grid { background-image: linear-gradient(hsl(39 45% 95% / .05) 1px, transparent 1px), linear-gradient(90deg, hsl(39 45% 95% / .05) 1px, transparent 1px); }
+.hand-circle { border: 1.5px solid hsl(var(--accent) / .7); border-radius: 48% 52% 50% 46%; transform: rotate(-4deg); }
+.course-card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.course-card:hover { transform: translateY(-6px); box-shadow: 0 18px 35px hsl(189 35% 24% / .10); border-color: hsl(var(--accent) / .75); }
+.course-card:nth-child(2) { margin-top: 2.25rem; }
+.course-card:nth-child(3) { margin-top: 4.5rem; }
+@media (max-width: 767px) {
+  .course-card:nth-child(2), .course-card:nth-child(3) { margin-top: 0; }
+}
+.faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.faq-answer > div { overflow: hidden; }
+.faq-open .faq-answer { grid-template-rows: 1fr; }
+.faq-chevron { transition: transform .25s ease; }
+.faq-open .faq-chevron { transform: rotate(45deg); }
+.form-field { transition: border-color .2s ease, box-shadow .2s ease; }
+.form-field:focus { border-color: hsl(var(--accent)); box-shadow: 0 0 0 3px hsl(var(--accent) / .14); outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

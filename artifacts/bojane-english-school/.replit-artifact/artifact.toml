@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Bojane English School"
+description = "A welcoming website for a private English course school in Bojane, Saraj, Skopje, helping local children, teenagers, and adults build confidence in English."
+version = "1.0.0"
+id = "artifacts/bojane-english-school"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23941
+
+[services.development]
+run = "pnpm --filter @workspace/bojane-english-school run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/bojane-english-school", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/bojane-english-school/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23941"
+BASE_PATH = "/"
