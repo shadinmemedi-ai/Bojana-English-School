@@ -30,6 +30,7 @@ jobs:
       - name: Build website
         env:
           PORT: 5173
+          BASE_PATH: /
         run: pnpm --filter "@workspace/bojane-english-school" run build
 
       - name: Upload build
